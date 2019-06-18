@@ -1038,7 +1038,6 @@ curl -X POST wallet-info -d '{}'
 
 ----
 
-//不通
 #### `sign-message`
 
 Sign a message with the key password(decode encrypted private key) of an address.
@@ -1048,7 +1047,7 @@ Sign a message with the key password(decode encrypted private key) of an address
 `Object`:
 
 - `String` - *address*, address for account.
-- `String` - *message*, message for signature by address xpub.
+- `String` - *message*, message(hex) for signature by address xpub.
 - `String` - *password*, password of account.
 
 ##### Returns
@@ -1062,12 +1061,12 @@ Sign a message with the key password(decode encrypted private key) of an address
 
 ```js
 // Request
-curl -X POST sign-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5djs0a5jn", "message":"this is a test message", "password":"123456"}'
+curl -X POST sign-message -d '{"address":"vp1q7ksq32x0ye2k4a0tdwl0ua5dchy64wmgkh6rew", "message":"a121", "password":"123456"}'
 
 // Result
 {
-  "signature": "74da3d6572233736e3a439166719244dab57dd0047f8751b1efa2da26eeab251d915c1211dcad77e8b013267b86d96e91ae67ff0be520ef4ec326e911410b609",
-  "derived_xpub": "6ff8c3d1321ce39a3c3550f57ba70b67dcbcef821e9b85f6150edb7f2f3f91009e67f3075e6e76ed5f657ee4b1a5f4749b7a8c74c8e7e6a1b0e5918ebd5df4d0"
+  "signature": "f2971c232ae307645a540b7079c7a3b2503eddcc6d3513904bfe5d952550aef25976721bd8c6272cee1330d5938d6b6c982806e1bbaf83df3fd21765b51f0000",
+  "derived_xpub": "065e41d327ca717afa767bc5d403854a3b663449aa1b5a470d8d415ab333da4463d4ffe9a92b335c5094d9f4905353e084cd11be17d0c3c198c4ae421b848435"
 }
 ```
 
