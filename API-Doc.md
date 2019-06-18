@@ -490,10 +490,10 @@ or
 curl -X POST delete-account -d '{"account_alias": "alice"}'
 
 // Result
-```
 {
 	"status": "success"
 }
+```
 
 ----
 
@@ -969,10 +969,11 @@ none if restore wallet success.
 curl -X POST rescan-wallet -d '{}'
 
 // Result
-```
 {
 	"status": "success"
 }
+```
+
 ----
 
 #### `recovery-wallet`
