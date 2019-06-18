@@ -461,6 +461,7 @@ curl -X POST update-account-alias -d '{"account_alias": "alice", "new_alias": "n
 {
 	"status": "success"
 }
+```
 
 ----
 
