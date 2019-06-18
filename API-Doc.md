@@ -86,8 +86,6 @@ curl -X POST http://localhost:9889/create-key -d '{"alias": "alice", "password":
 * [`get-block-hash`](#get-block-hash)
 * [`get-block`](#get-block)
 * [`get-block-header`](#get-block-header)
-* [`get-difficulty`](#get-difficulty)
-* [`get-hash-rate`](#get-hash-rate)
 * [`net-info`](#net-info)
 * [`is-mining`](#is-mining)
 * [`set-mining`](#set-mining)
@@ -2616,86 +2614,6 @@ curl -X POST get-block-header -d '{"block_height": 43, "block_hash": "886a8e85b2
 {
   "block_header": "01019601e87da37e7d73f31d54304c719c9058ec7bc7de7819deda89a7c8834a99bc05b8fbdbe6d60540eba9e5d5cb79fd87b3c0fad32f6772c1e4483f2a070e093a6176d85226d986a8c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc00ad918480808080801e",
   "reward": 41250000000
-}
-```
-
-----
-
-#### `get-difficulty`
-
-Returns the block difficulty by block height or block hash.
-
-##### Parameters
-
-`Object`:
-
-optional:
-
-- `String` - *block_hash*, hash of block.
-- `Integer` - *block_height*, height of block.
-
-##### Returns
-
-`Object`:
-
-- `Integer` - *bits*, bits of block.
-- `String` - *difficulty*, difficulty of block.
-- `String` - *hash*, block hash.
-- `Integer` - *height*, block height.
-
-##### Example
-
-Get difficulty for specified block hash / height.
-
-```js
-// Request
-curl -X POST get-difficulty -d '{"block_height": 506, "block_hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf"}'
-
-// Result
-{
-  "bits": 2161727821137910500,
-  "difficulty": "15154807",
-  "hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf",
-  "height": 506
-}
-```
-
-----
-
-#### `get-hash-rate`
-
-Returns the block hash rate by block height or block hash, it returns the current block hash rate when request is empty.
-
-##### Parameters
-
-`Object`:
-
-optional:
-
-- `String` - *block_hash*, hash of block.
-- `Integer` - *block_height*, height of block.
-
-##### Returns
-
-`Object`:
-
-- `Integer` - *hash_rate*, difficulty of block.
-- `String` - *hash*, block hash.
-- `Integer` - *height*, block height.
-
-##### Example
-
-Get hash rate for specified block hash / height.
-
-```js
-// Request
-curl -X POST get-hash-rate -d '{"block_height": 506, "block_hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf"}'
-
-// Result
-{
-  "hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf",
-  "hash_rate": 7577403,
-  "height": 506
 }
 ```
 
