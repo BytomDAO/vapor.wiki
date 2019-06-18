@@ -260,10 +260,10 @@ none if the key is deleted successfully.
 curl -X POST delete-key -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "password": "123456"}'
 
 // Result
-```
 {
 	"status": "success"
 }
+```
 
 ----
 
