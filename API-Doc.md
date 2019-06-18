@@ -457,7 +457,6 @@ or
 curl -X POST update-account-alias -d '{"account_alias": "alice", "new_alias": "new_account"}'
 
 // Result
-```
 {
 	"status": "success"
 }
