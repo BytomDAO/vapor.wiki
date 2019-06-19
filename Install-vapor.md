@@ -1,5 +1,3 @@
-Install vapor
-==============
 
 - [1 Get source code](#1-Get-source-code)
 - [2 Installation](#2-Installation)
