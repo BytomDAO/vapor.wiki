@@ -1513,7 +1513,159 @@ curl -X POST build-transaction -d '{
 ```
 
 ----
-#### `build-chain-transactions`
+
+
+## vote and veto
+
+Build vote and veto transaction.
+
+- vote is the user voting for the node
+- veto is the user who cancels the vote to the node
+
+##### Parameters
+
+`Object`:
+
+- `String` - *base_transaction*, base data for the transaction, default is null.
+- `Integer` - *ttl*, integer of the time to live in milliseconds, it means utxo will be reserved(locked) for builded transaction in this time range, if the transaction will not to be submitted into block, it will be auto unlocked for build transaction again after this ttl time. it will be set to 5 minutes(300 seconds) defaultly when ttl is 0.
+- `Integer` - *time_range*, the block height at which this transaction will be allowed to be included in a block. If the block height of the main chain exceeds this value, the transaction will expire and no longer be valid.
+- `Arrary of Object` - *actions*:
+  - `Object`:
+    - `String` - *account_id* | *account_alias*, (type is spend_account) alias or ID of account.
+    - `String` - *asset_id* | *asset_alias*, (type is spend_account, vote_output, veto, control_program and control_address) alias or ID of asset.
+    - `Integer` - *amount*, (type is spend_account, vote_output, veto, control_program and control_address) the specified asset of the amount sent with this transaction.
+    - `String`- *type*, type of transaction, valid types: 'spend_account', 'vote_output', 'veto', 'control_address', 'control_program'.
+    - `String` - *address*, (type is control_address) address of receiver, the style of address is P2PKH or P2SH.
+    - `String` - *control_program*, (type is control_program) control program of receiver.
+
+##### Returns
+
+- `Object of build-transaction` - *transaction*, builded transaction.
+
+##### Example
+
+- vote-  transaction type is vote
+
+  ```json
+  // request
+  curl -s -X POST http://127.0.0.1:9889/build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0TORKU02G0A02","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"0TORKU02G0A02","amount":10000000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"amount":10000000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","address":"sm1qke6d5lqan33kcrl5cdphynnapzc5wpkflp5exc","vote":"af594006a40837d9f028daabb6d589df0b9138daefad5683e5233c2646279217294a8d532e60863bcf196625a35fb8ceeffa3c09610eb92dcfb655a947f13269","type":"vote_output"}],"ttl":0,"time_range": 43432}'
+  
+  //respone
+  {
+      "status": "success", 
+      "data": {
+          "raw_transaction": "0701a8d302010160015eace886c5033851f084b00dc2659c30d097d0c9b424a2579a4131ca272a1b15c8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80e08bb4590001160014b674da7c1d9c636c0ff4c343724e7d08b14706c9010002013f003dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80be978a3401160014588b88307a3792c4e72f5fedf1310af16fe00ef9000180010240af594006a40837d9f028daabb6d589df0b9138daefad5683e5233c2646279217294a8d532e60863bcf196625a35fb8ceeffa3c09610eb92dcfb655a947f132693dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80c8afa02501160014b674da7c1d9c636c0ff4c343724e7d08b14706c900", 
+          "signing_instructions": [
+              {
+                  "position": 0, 
+                  "witness_components": [
+                      {
+                          "type": "raw_tx_signature", 
+                          "quorum": 1, 
+                          "keys": [
+                              {
+                                  "xpub": "3bfa74f4db31fbaed0d31f55fa852d72c0d8b954b827a01800762c8a8c4dbf080600ad0b2ee9021bbae503f18748bdbd2cec3a23b3f417774f5703b59fa5dddc", 
+                                  "derivation_path": [
+                                      "2c000000", 
+                                      "99000000", 
+                                      "01000000", 
+                                      "00000000", 
+                                      "01000000"
+                                  ]
+                              }
+                          ], 
+                          "signatures": null
+                      }, 
+                      {
+                          "type": "data", 
+                          "value": "92fb2d5a164626651fb7c12fae138a7ea4b213f1811887f0175ca7cb5703e655"
+                      }
+                  ]
+              }
+          ], 
+          "fee": 20000000, 
+          "allow_additional_actions": false
+      }
+  }
+  ```
+
+  
+
+- veto-  transaction type is veto
+
+  ```json
+  // request
+  curl -X POST http://127.0.0.1:9889/build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0TORKU02G0A02","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"0TORKU02G0A02","amount":10000000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","vote":"af594006a40837d9f028daabb6d589df0b9138daefad5683e5233c2646279217294a8d532e60863bcf196625a35fb8ceeffa3c09610eb92dcfb655a947f13269","type":"veto"},{"amount":10000000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","address":"sm1qke6d5lqan33kcrl5cdphynnapzc5wpkflp5exc","type":"control_address"}],"ttl":0,"time_range": 43432}'
+  
+  // respone
+  {
+      "status": "success", 
+      "data": {
+          "raw_transaction": "0701a8d302020160015e08a15aeeda2d57ef275da3d0a56f264884d358e252a71a7589d650497fcd3192ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80be978a340001160014588b88307a3792c4e72f5fedf1310af16fe00ef901000160035e08a15aeeda2d57ef275da3d0a56f264884d358e252a71a7589d650497fcd3192ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80c8afa0250101160014b674da7c1d9c636c0ff4c343724e7d08b14706c9420040af594006a40837d9f028daabb6d589df0b9138daefad5683e5233c2646279217294a8d532e60863bcf196625a35fb8ceeffa3c09610eb92dcfb655a947f1326902013f003dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80e4d28034011600140048871e1f4f743ae75d5bc0693565fe16d1456000013f003dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80c8afa02501160014b674da7c1d9c636c0ff4c343724e7d08b14706c900", 
+          "signing_instructions": [
+              {
+                  "position": 0, 
+                  "witness_components": [
+                      {
+                          "type": "raw_tx_signature", 
+                          "quorum": 1, 
+                          "keys": [
+                              {
+                                  "xpub": "3bfa74f4db31fbaed0d31f55fa852d72c0d8b954b827a01800762c8a8c4dbf080600ad0b2ee9021bbae503f18748bdbd2cec3a23b3f417774f5703b59fa5dddc", 
+                                  "derivation_path": [
+                                      "2c000000", 
+                                      "99000000", 
+                                      "01000000", 
+                                      "01000000", 
+                                      "01000000"
+                                  ]
+                              }
+                          ], 
+                          "signatures": null
+                      }, 
+                      {
+                          "type": "data", 
+                          "value": "8bf372183cf3fc62fcf80bd10195cd4820c56ecc0578dcd0d22c18b29ffd7fec"
+                      }
+                  ]
+              }, 
+              {
+                  "position": 1, 
+                  "witness_components": [
+                      {
+                          "type": "raw_tx_signature", 
+                          "quorum": 1, 
+                          "keys": [
+                              {
+                                  "xpub": "3bfa74f4db31fbaed0d31f55fa852d72c0d8b954b827a01800762c8a8c4dbf080600ad0b2ee9021bbae503f18748bdbd2cec3a23b3f417774f5703b59fa5dddc", 
+                                  "derivation_path": [
+                                      "2c000000", 
+                                      "99000000", 
+                                      "01000000", 
+                                      "00000000", 
+                                      "01000000"
+                                  ]
+                              }
+                          ], 
+                          "signatures": null
+                      }, 
+                      {
+                          "type": "data", 
+                          "value": "92fb2d5a164626651fb7c12fae138a7ea4b213f1811887f0175ca7cb5703e655"
+                      }
+                  ]
+              }
+          ], 
+          "fee": 20000000, 
+          "allow_additional_actions": false
+      }
+  }
+  ```
+
+  
+
+#### build-chain-transactions`
+
 Build chain transactions. To solve the problem of excessive utxo causing the transaction to fail, the utxo merge will be performed automatically. Currently, only btm transactions are supported.Warning, this feature requires the mine pool bytomd software to be higher than v1.0.6.
 
 
@@ -2966,4 +3118,6 @@ curl -X POST connect-peer -d '{"ip":"139.198.177.164", "port":46657}'
   "delay": 0
 }
 ```
+```
+
 ```
