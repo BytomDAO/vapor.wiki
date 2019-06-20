@@ -86,6 +86,7 @@ curl -X POST http://localhost:9889/create-key -d '{"alias": "alice", "password":
 * [`get-block-hash`](#get-block-hash)
 * [`get-block`](#get-block)
 * [`get-block-header`](#get-block-header)
+* [`get-vote-result`](#get-vote-result)
 * [`net-info`](#net-info)
 * [`is-mining`](#is-mining)
 * [`set-mining`](#set-mining)
@@ -2768,6 +2769,51 @@ curl -X POST get-block-header -d '{"block_height": 43, "block_hash": "886a8e85b2
   "block_header": "01019601e87da37e7d73f31d54304c719c9058ec7bc7de7819deda89a7c8834a99bc05b8fbdbe6d60540eba9e5d5cb79fd87b3c0fad32f6772c1e4483f2a070e093a6176d85226d986a8c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc00ad918480808080801e",
   "reward": 41250000000
 }
+```
+
+----
+
+#### `get-vote-result`
+
+Returns the vote result by block height or block hash.
+
+##### Parameters
+
+`Object`: block_height | block_hash
+
+optional:
+
+- `String` - *block_hash*, hash of block.
+- `Integer` - *block_height*, height of block.
+
+##### Returns
+
+- `Array of Object`, connected peers.
+  - `Object`:
+    - `String` - *vote*, the public key of vote.
+    - `String` - *vote_number*, the number of vote.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-block-header -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9"}'
+
+// Result
+[
+  {
+    "vote: "a0b57b8c26578541a8194ee0aedd3f6f1f037fc3082f61a4d1ac78e86efe0f532a9050242c53fe61580693a5ae78f7241720f4e21043138820c98d35625d33f9",
+    "vote_number": 99999999
+  },
+  {
+    "vote: "fe09ce823dee651486b2d737dc03f74962c03106a09897fbfe1fa92a7f28e0ca500d17b1081de128fcf17bf6613addbc3ea6474a027800ea12089d9e42b322be",
+    "vote_number": 1111111111111,
+  },
+  {
+    "vote: "431f38d4dda3887998c9ef6c01ec34d2e6c3131bbc1beedfaf5a5e8ab31b68d97c78c16554b4f538b1e9ef6754176e17295cd8d76ba556968bd3bd5d5ec08593",
+    "vote_number": 2222222323,
+  }
+]
 ```
 
 ----
