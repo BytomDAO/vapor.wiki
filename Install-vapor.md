@@ -45,16 +45,16 @@ Then, start your node:
 $ bytomd node --home <vapor-data-path>
 ```
 
-## 4 Running in Docker
+## 3.2 Running in Docker
 
-### 4.1 Build the image
+### 3.2.1 Build the image
 
 ```
 $ cd $GOPATH/src/github.com/vapor
 $ docker build -t vapor .
 ```
 
-### 4.2 Enter the iterative mode
+### 3.2.2 Enter the iterative mode
 
 ```
 $ docker run -it --net=host -v <vapor/data/directory/on/host/machine>:/root/.vapor vapor:latest
@@ -70,7 +70,7 @@ Then you can use bytomd and bytomcli following [Bytom Wiki](https://github.com/B
 
 Use `exit` to exit Docker's iterative mode.
 
-### 4.3 Daemon mode
+### 3.2.3 Daemon mode
 
 For example,
 
