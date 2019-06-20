@@ -1,11 +1,11 @@
 
 - [1 Get source code](#1-Get-source-code)
 - [2 Installation](#2-Installation)
-- [3 Run](#3-Run)
-- [4 Running in Docker](#4-Running-in-Docker)
-  - [4.1 Build the image](#41-Build-the-image)
-  - [4.2 Enter the iterative mode](#42-Enter-the-iterative-mode)
-  - [4.3 Daemon mode](#43-Daemon-mode)
+- [3.1 Run Directly](#3-Run)
+- [3.2 Running in Docker](#4-Running-in-Docker)
+  - [3.2.1 Build the image](#41-Build-the-image)
+  - [3.2.2 Enter the iterative mode](#42-Enter-the-iterative-mode)
+  - [3.2.3 Daemon mode](#43-Daemon-mode)
 
 ## 1 Get source code
 
@@ -25,7 +25,7 @@ $ cd $GOPATH/src/github.com/vapor
 $ make install
 ```
 
-## 3 Run
+## 3.1 Run Directly
 
 Firstly, you need initialize node:
 
