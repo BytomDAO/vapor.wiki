@@ -45,11 +45,6 @@ Then, start your node:
 $ bytomd node --home <vapor-data-path>
 ```
 
-
-
-
-
-
 ## 4 Running in Docker
 
 ### 4.1 Build the image
