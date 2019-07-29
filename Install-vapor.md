@@ -36,7 +36,7 @@ $ vapord init --chain_id=vapor --home <vapor-data-path>
 For example, you can store vapor data in `$HOME/bytom/vapor`:
 
 ```
-$ vapord init --chain_id=vapor --home $HOME/bytom/vapor
+$ vapord init --chain_id=<chainId> --home $HOME/bytom/vapor
 ```
 
 Then, start your node:
