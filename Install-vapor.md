@@ -30,7 +30,7 @@ $ make install
 Firstly, you need initialize node:
 
 ```
-$ vapord init --chain_id=vapor --home <vapor-data-path>
+$ vapord init --chain_id=<chainId> --home <vapor-data-path>
 ```
 
 For example, you can store vapor data in `$HOME/bytom/vapor`:
