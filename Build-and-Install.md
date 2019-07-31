@@ -54,7 +54,7 @@ There are three options for the flag `--chain_id`:
 For example, you can connect to the mainnet and store vapor data in `$HOME/bytom/vapor`:
 
 ```
-$ vapord init --chain_id=mainet --home $HOME/bytom/vapor
+$ vapord init --chain_id=mainnet --home $HOME/bytom/vapor
 ```
 
 Then, start your node:
